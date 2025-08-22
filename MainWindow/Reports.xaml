@@ -1,0 +1,39 @@
+﻿<Page x:Class="RestoranWPF.MainWindow.Reports"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:RestoranWPF.MainWindow"
+      xmlns:ScottPlot="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+      mc:Ignorable="d" 
+      d:DesignHeight="980" d:DesignWidth="1920"
+      Title="Reports">
+
+    <Grid Background="#FFF7EFEA">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10*"/>
+            <RowDefinition Height="90*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Style="{StaticResource NunitoFont}" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock x:Name="TBStartDate" FontSize="24" Margin="40,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center">Начало периода:</TextBlock>
+            <DatePicker x:Name="DpStartDate" FontSize="24" Margin="15,0,0,0" ></DatePicker>
+            <TextBlock x:Name="TBEndDate" FontSize="24" Margin="40,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center">Конец периода:</TextBlock>
+            <DatePicker x:Name="DPEndDate" FontSize="24" Margin="15,0,0,0" ></DatePicker>
+        </StackPanel>
+
+        <StackPanel Style="{StaticResource NunitoFont}" Grid.Row="0" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+            <Button x:Name="BtnCreateReport" Margin="0,0,50,0" FontSize="24" Height="55" Width="200" Background="#FFC1B960" Click="BtnCreateReport_Click">Сформировать</Button>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <ScottPlot:WpfPlot x:Name="PlotReports" Width="1800" Height="800"/>
+        </StackPanel>
+
+    </Grid>
+</Page>

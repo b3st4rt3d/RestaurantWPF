@@ -1,0 +1,121 @@
+﻿<Page x:Class="RestoranWPF.MainWindow.Orders"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:RestoranWPF.MainWindow"
+      mc:Ignorable="d" 
+      d:DesignHeight="980" d:DesignWidth="1920"
+      Title="Orders">
+
+    <Grid Background="#FFF7EFEA">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="7*"/>
+            <RowDefinition Height="90*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Style="{StaticResource NunitoFont}" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,5,0,5.4">
+            <Button x:Name="BtnCreateOrder" Margin="25,0,0,0" Height="45" Width="200" Background="#FFAAF7BD" FontSize="20" Click="BtnCreateOrder_Click" Content="Создать заказ" FontWeight="Bold"/>
+            <Button x:Name="BtnChangeOrder" Margin="25,0,0,0" Height="45" Width="200" Background="#FF9AE6EC" FontSize="20" Click="BtnChangeOrder_Click" Content="Изменить заказ" IsEnabled="False" FontWeight="Bold"/>
+            <Button x:Name="BtnDeleteOrder" Margin="25,0,0,0" Height="45" Width="200" Background="#FFE08C90" FontSize="20" Click="BtnDeleteOrder_Click" Content="Удалить заказ" IsEnabled="False" FontWeight="Bold"/>
+            <Button x:Name="BtnAcceptOrder" Margin="25,0,0,0" Height="45" Width="150" Background="#FF9AE6EC" FontSize="20" Click="BtnAcceptOrder_Click" Content="Принять" IsEnabled="False" FontWeight="Bold"/>
+            <Button x:Name="BtnCompleteOrder" Margin="25,0,0,0" Height="45" Width="150" Background="#FFAAF7BD" FontSize="20" Click="BtnCompleteOrder_Click" Content="Готов" IsEnabled="False" FontWeight="Bold"/>
+            <Button x:Name="BtnCloseOrder" Margin="25,0,0,0" Height="45" Width="150" Background="#FFE08C90" FontSize="20" Click="BtnCloseOrder_Click" Content="Закрыть" IsEnabled="False" FontWeight="Bold"/>
+            <Button x:Name="BtnShowClosed" Margin="25,0,0,0" Height="45" Width="200" Background="#FFF7C250" FontSize="20" Click="BtnShowClosed_Click" Content="Показать закрытые" FontWeight="Bold"/>
+            <Button x:Name="BtnHideClosed" Margin="25,0,0,0" Height="45" Width="200" Background="#FFF7C250" FontSize="20" Click="BtnHideClosed_Click" Content="Скрыть закрытые" Visibility="Collapsed" FontWeight="Bold"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="1" Style="{StaticResource NunitoFont}" Margin="15">
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="36" FontWeight="Bold">Все заказы</TextBlock>
+            <ListBox x:Name="ListOrders" Height="780" Margin="0,20,0,0" Background="{x:Null}" SelectionChanged="ListOrders_SelectionChanged">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="10" Orientation="Vertical" Width="600" Background="{Binding Path=Background}">
+                            <StackPanel Margin="20,20,20,0" Orientation="Horizontal">
+                                <TextBlock Width="380"  Text="{Binding Path=OrderId}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock Width="180" Text="{Binding Path=Date}" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Margin="20,0,20,20" Orientation="Horizontal">
+                                <TextBlock Width="80" Text="{Binding Path=State}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock Width="100" Text=" г. " FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock Width="100" Text="{Binding Path=Total}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <TextBlock Width="80" Text=" Руб." FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="2" Style="{StaticResource NunitoFont}" Margin="15">
+            <StackPanel Margin="0,20,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontSize="24" FontWeight="Bold">Номер заказа:</TextBlock>
+                        <TextBlock x:Name="TBOrderID" FontSize="24" Margin="15,0,0,0"></TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="15,0,0,0">
+                        <TextBlock FontSize="24" FontWeight="Bold">Дата заказа:</TextBlock>
+                        <TextBlock x:Name="TBOrderDate" FontSize="24" Margin="15,0,0,0"></TextBlock>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel x:Name="SPDelivery" Orientation="Horizontal" Margin="0,25,0,0">
+                    <TextBlock FontSize="24" FontWeight="Bold">Адрес доставки:</TextBlock>
+                    <TextBlock x:Name="TBDelivery" FontSize="24" Margin="15,0,0,0"></TextBlock>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,25,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontSize="24" FontWeight="Bold">Статус:</TextBlock>
+                        <TextBlock x:Name="TBOrderState" FontSize="24" Margin="15,0,0,0"></TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="15,0,0,0">
+                        <TextBlock FontSize="24" FontWeight="Bold">Доставка:</TextBlock>
+                        <TextBlock x:Name="TBDeliveyPrice" FontSize="24" Margin="15,0,0,0"></TextBlock>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,25,0,0">
+                    <TextBlock FontSize="24" FontWeight="Bold">ИТОГО:</TextBlock>
+                    <TextBlock x:Name="TBOrderTotal" FontSize="24" Margin="15,0,0,0"></TextBlock>
+                </StackPanel>
+
+                <TextBlock FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,25,0,0">Блюда в заказе</TextBlock>
+                <ListBox x:Name="ListDishes" Margin="0,20,0,0" Height="540" Width="600">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="5,5,5,5" Width="600">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource NunitoFont}" FontSize="28" Text="Блюдо -  " FontWeight="Normal"></TextBlock>
+                                    <TextBlock Style="{StaticResource NunitoFont}" FontSize="28" Text="{Binding Path=Name}" FontWeight="Bold"></TextBlock>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource NunitoFont}" FontSize="28" Text="Тип блюда -  " FontWeight="Normal"></TextBlock>
+                                    <TextBlock Style="{StaticResource NunitoFont}" FontSize="28" Text="{Binding Path=Type}" FontWeight="Bold"></TextBlock>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource NunitoFont}" FontSize="28" Text="Стоимость за шт. -  "></TextBlock>
+                                    <TextBlock Style="{StaticResource NunitoFont}" FontSize="28" Text="{Binding Path=Price}"></TextBlock>
+                                    <TextBlock Style="{StaticResource NunitoFont}" FontSize="28" Text=" Руб."></TextBlock>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource NunitoFont}" FontSize="28" Text="Количество -  "></TextBlock>
+                                    <TextBlock Style="{StaticResource NunitoFont}" FontSize="28" Text="{Binding Path=Count}"></TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Height="40" VerticalAlignment="Bottom" Orientation="Horizontal">
+            <Label Foreground="#FFE82C2C" Style="{StaticResource NunitoFont}" FontSize="18" HorizontalAlignment="Left" VerticalAlignment="Center">Последние действия:</Label>
+            <Label x:Name="StatusBar" Foreground="#FFE82C2C" Style="{StaticResource NunitoFont}" FontSize="18" HorizontalAlignment="Left" VerticalAlignment="Center"></Label>
+        </StackPanel>
+    </Grid>
+</Page>

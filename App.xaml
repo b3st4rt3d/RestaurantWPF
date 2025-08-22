@@ -1,0 +1,14 @@
+﻿<Application x:Class="RestoranWPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:RestoranWPF"
+             StartupUri="Autorization.xaml">
+    <Application.Resources>
+        <Style x:Key="NunitoFont">
+            <Setter 
+                Property="TextElement.FontFamily"
+                Value="/Fonts/#Nunito">
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>

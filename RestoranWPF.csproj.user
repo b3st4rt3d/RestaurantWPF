@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup />
+  <ItemGroup>
+    <ApplicationDefinition Update="App.xaml">
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Autorization.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="MainWindow\About.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="MainWindow\Dishes.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="MainWindow\Employees.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="MainWindow\Main.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="MainWindow\Orders.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="MainWindow\Reports.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="MainWindow\Users.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Windows\AddIngredients.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Windows\CreateDelivery.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Windows\CreateOrder.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Windows\DishTypes.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Windows\Ingredients.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Windows\Positions.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Autorization.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="MainWindow\About.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="MainWindow\Dishes.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="MainWindow\Employees.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="MainWindow\Main.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="MainWindow\Orders.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="MainWindow\Reports.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="MainWindow\Users.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Windows\AddIngredients.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Windows\CreateDelivery.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Windows\CreateOrder.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Windows\DishTypes.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Windows\Ingredients.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Windows\Positions.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+</Project>
